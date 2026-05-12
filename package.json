@@ -1,0 +1,47 @@
+{
+  "name": "popii-plugin-yourplugin",
+  "version": "0.1.0",
+  "description": "A short description of your plugin",
+  "author": "your-npm-username",
+  "license": "MIT",
+  "type": "module",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "keywords": [
+    "popii-plugin"
+  ],
+  "popii": {
+    "displayName": "Your Plugin",
+    "export": "yourPlugin",
+    "category": "features",
+    "configSchema": {}
+  },
+  "scripts": {
+    "build:js": "bun build ./src/index.ts --outdir ./dist --target node --packages external",
+    "build:types": "tsc -p tsconfig.types.json",
+    "build": "bun run build:js && bun run build:types",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "bun run build"
+  },
+  "peerDependencies": {
+    "popii": ">=0.3.0",
+    "discord.js": "^14.0.0"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "popii": "latest",
+    "discord.js": "^14.0.0",
+    "typescript": "^5.0.0"
+  }
+}
